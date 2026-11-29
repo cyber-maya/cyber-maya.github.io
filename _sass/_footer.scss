@@ -1,0 +1,15 @@
+.site-footer { margin-top: 64px; background: $eggplant; color: rgba($ivory, .8); font-family: var(--font-display); position: relative; }
+.site-footer::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: var(--gradient); }
+.site-footer .wrap { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 40px; padding-top: 52px; padding-bottom: 36px; }
+.site-footer h2 { color: $ivory; font-size: .8rem; letter-spacing: .16em; text-transform: uppercase; margin: 0 0 14px; }
+.site-footer a { color: $lavender; text-decoration: none; }
+.site-footer a:hover { color: $white; }
+.site-footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.footer-brand .s { font: 400 1.25rem var(--font-sanskrit); color: $lavender; margin: 0 0 6px; }
+.footer-brand p { margin: 0 0 14px; line-height: 1.6; max-width: 40ch; }
+.footer-social { display: flex; gap: 8px; }
+.footer-social a { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba($lavender, .25); }
+.footer-social a:hover { background: $royal; border-color: $royal; }
+.footer-legal { border-top: 1px solid rgba($lavender, .14); }
+.footer-legal .wrap { display: flex; justify-content: space-between; gap: 16px; padding-top: 18px; padding-bottom: 22px; font-size: .85rem; color: rgba($ivory, .6); grid-template-columns: none; flex-wrap: wrap; }
+@media (max-width: 760px) { .site-footer .wrap { grid-template-columns: 1fr; gap: 28px; } }

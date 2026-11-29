@@ -1,0 +1,19 @@
+// Code blocks and Rouge token colours, tuned to the brand palette
+.prose div.highlighter-rouge, .prose figure.highlight { position: relative; background: var(--code-bg); border-radius: var(--radius-sm); border: 1px solid rgba($lavender, .12); }
+.prose .highlight pre { margin: 0; padding: 20px 22px; overflow-x: auto; color: var(--code-text); background: transparent; line-height: 1.65; }
+.code-lang { position: absolute; top: 0; left: 18px; transform: translateY(-50%); font: 600 .68rem/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; background: $royal; color: $ivory; padding: 4px 8px; border-radius: 4px; }
+.code-copy { position: absolute; top: 8px; right: 8px; border: 1px solid rgba($lavender, .2); background: rgba($eggplant, .6); color: $lavender; font: 500 .75rem var(--font-display); padding: 5px 9px; border-radius: 6px; cursor: pointer; opacity: 0; transition: opacity .2s; }
+.highlighter-rouge:hover .code-copy, .code-copy:focus-visible { opacity: 1; }
+@media (hover: none) { .code-copy { opacity: 1; } }
+.highlight {
+  .c, .ch, .cm, .c1, .cs, .cp, .cpf { color: #9b8bb4; font-style: italic; }
+  .k, .kc, .kd, .kn, .kp, .kr, .kt, .ow { color: #d49bff; }
+  .s, .s1, .s2, .sb, .sc, .sd, .se, .sh, .si, .sx, .sr, .ss, .dl { color: #ffe0a3; }
+  .m, .mi, .mf, .mh, .mo, .il, .mb { color: #ffb38a; }
+  .na, .nb, .bp, .vc, .vg, .vi { color: #9fd6ff; }
+  .nf, .fm, .nc, .nn, .ne { color: #f3c5ff; font-weight: 600; }
+  .nt { color: #ff9ecf; }
+  .o, .p { color: #e6ccff; }
+  .gd { color: #ff8fa3; } .gi { color: #8ff0b8; } .gh, .gu { color: #d49bff; font-weight: 700; }
+  .err { color: #ff8fa3; }
+}

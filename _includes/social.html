@@ -1,0 +1,7 @@
+<div class="{{ include.class }}">
+  {%- if site.social.github %}<a href="{{ site.social.github }}" aria-label="GitHub" rel="me noopener"><svg class="icon"><use href="#i-github"/></svg></a>{% endif %}
+  {%- if site.social.linkedin %}<a href="{{ site.social.linkedin }}" aria-label="LinkedIn" rel="me noopener"><svg class="icon"><use href="#i-linkedin"/></svg></a>{% endif %}
+  {%- if site.social.x %}<a href="{{ site.social.x }}" aria-label="X" rel="me noopener"><svg class="icon"><use href="#i-x"/></svg></a>{% endif %}
+  {%- if site.social.email %}<a href="mailto:{{ site.social.email }}" aria-label="Email"><svg class="icon"><use href="#i-mail"/></svg></a>{% endif %}
+  <a href="{{ '/feed.xml' | relative_url }}" aria-label="RSS feed"><svg class="icon"><use href="#i-rss"/></svg></a>
+</div>

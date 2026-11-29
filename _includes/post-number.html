@@ -1,0 +1,9 @@
+{%- comment -%} Splits "Post 48 | Title" into a number label and a clean title. {%- endcomment -%}
+{%- assign _parts = include.title | split: " | " -%}
+{%- if _parts.size > 1 and _parts[0] contains "Post " -%}
+  {%- assign post_num = _parts[0] | remove: "Post " | strip -%}
+  {%- assign post_title = _parts | shift | join: " | " -%}
+{%- else -%}
+  {%- assign post_num = nil -%}
+  {%- assign post_title = include.title -%}
+{%- endif -%}

@@ -1,0 +1,12 @@
+---
+title: Tags
+eyebrow: Browse by topic
+intro: Every topic covered on CyberMaya. Bigger tags have more posts.
+permalink: /tags/
+prose: false
+---
+<div class="tag-cloud">
+  {%- for t in site.data.cm_tags %}
+  <a class="chip{% if t.size >= 6 %} w3{% elsif t.size >= 3 %} w2{% endif %}" href="{{ t.url | relative_url }}">{{ t.name }} <span class="count">{{ t.size }}</span></a>
+  {%- endfor %}
+</div>

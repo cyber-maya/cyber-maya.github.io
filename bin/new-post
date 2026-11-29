@@ -1,0 +1,46 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+# Create a new CyberMaya post with the front matter already filled in.
+#
+#   ruby bin/new-post "My post title"
+#   ruby bin/new-post "My research title" --research
+#
+# It picks the next post number, names the file the way the site expects,
+# and points the cover image at assets/images/post-<N>.png.
+
+require "date"
+
+title = ARGV.reject { |a| a.start_with?("--") }.join(" ").strip
+if title.empty?
+  warn 'Usage: ruby bin/new-post "Post title" [--research]'
+  exit 1
+end
+
+category = ARGV.include?("--research") ? "Research" : "Blog"
+root = File.expand_path("..", __dir__)
+posts = Dir[File.join(root, "_posts", "*.md")]
+last = posts.map { |f| File.basename(f)[/Post (\d+)\.md\z/i, 1].to_i }.max || -1
+number = last + 1
+date = Date.today
+path = File.join(root, "_posts", "#{date.strftime('%Y-%m-%d')}-Post #{number}.md")
+
+if File.exist?(path)
+  warn "#{path} already exists."
+  exit 1
+end
+
+File.write(path, <<~MD)
+  ---
+  title: "Post #{number} | #{title.gsub('"', '\"')}"
+  description: "One or two sentences that sum up the post. Shown on cards, in search results and in link previews."
+  image: "/assets/images/post-#{number}.png"
+  categories: #{category}
+  tags: [Cybersecurity]
+  ---
+
+  Start writing here. Use ## for section headings; they appear in the "On this page" list.
+MD
+
+puts "Created #{path.sub("#{root}/", '')}"
+puts "Cover image goes in assets/images/post-#{number}.png"

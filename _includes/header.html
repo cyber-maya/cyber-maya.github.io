@@ -1,0 +1,33 @@
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="{{ '/' | relative_url }}" aria-label="{{ site.title }} home">
+      <span class="brand__mark"><img src="{{ '/assets/brand/logo-mark.png' | relative_url }}" alt="" width="40" height="42"></span>
+      <span class="brand__text">
+        <span class="brand__name">Cyber<b>Maya</b></span>
+        <span class="brand__sub" lang="sa">{{ site.sanskrit }}</span>
+      </span>
+    </a>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      {%- for item in site.data.nav %}
+        {%- assign current = false -%}
+        {%- if item.url == "/" -%}
+          {%- if page.url == "/" or page.url contains "/page" and page.pager -%}{%- assign current = true -%}{%- endif -%}
+        {%- elsif page.url == item.url or page.url contains item.url -%}
+          {%- assign current = true -%}
+        {%- elsif page.collection == "posts" and item.url == "/categories/research/" and page.categories contains "Research" -%}
+          {%- assign current = true -%}
+        {%- elsif page.collection == "posts" and item.url == "/categories/blog/" and page.categories contains "Blog" -%}
+          {%- assign current = true -%}
+        {%- endif %}
+      <a href="{{ item.url | relative_url }}"{% if current %} aria-current="page"{% endif %}>{{ item.title }}</a>
+      {%- endfor %}
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" type="button" data-search-open aria-label="Search posts (press /)"><svg class="icon"><use href="#i-search"/></svg></button>
+      <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Switch light or dark theme">
+        <svg class="icon icon-moon"><use href="#i-moon"/></svg><svg class="icon icon-sun"><use href="#i-sun"/></svg>
+      </button>
+      <button class="icon-btn menu-toggle" type="button" data-menu-toggle aria-controls="site-nav" aria-expanded="false" aria-label="Open menu"><svg class="icon"><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>

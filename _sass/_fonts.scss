@@ -1,0 +1,20 @@
+// Self-hosted typefaces (SIL Open Font License, see /assets/fonts/LICENSE-*.txt)
+@mixin face($family, $file, $weight: 400, $style: normal, $range: null) {
+  @font-face {
+    font-family: $family;
+    src: url("/assets/fonts/#{$file}.woff2") format("woff2");
+    font-weight: $weight;
+    font-style: $style;
+    font-display: swap;
+    @if $range { unicode-range: $range; }
+  }
+}
+@include face("Outfit", "outfit-latin-500-normal", 500);
+@include face("Outfit", "outfit-latin-600-normal", 600);
+@include face("Outfit", "outfit-latin-700-normal", 700);
+@include face("Outfit", "outfit-latin-800-normal", 800);
+@include face("Literata", "literata-latin-wght-normal", 200 900);
+@include face("Literata", "literata-latin-wght-italic", 200 900, italic);
+@include face("JetBrains Mono", "jetbrains-mono-latin-400-normal", 400);
+@include face("JetBrains Mono", "jetbrains-mono-latin-700-normal", 700);
+@include face("Tiro Sanskrit", "tiro-devanagari-sanskrit-devanagari-400-normal", 400, normal, "U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20A8, U+20B9, U+25CC, U+A830-A839, U+A8E0-A8FF");

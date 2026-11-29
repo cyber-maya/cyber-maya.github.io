@@ -30,10 +30,8 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
         with:
+          # Full history lets the site show "Updated" dates from git.
           fetch-depth: 0
-          # submodules: true
-          # If using the 'assets' git submodule from Chirpy Starter, uncomment above
-          # (See: https://github.com/cotes2020/chirpy-starter/tree/main/assets)
 
       - name: Setup Pages
         id: pages
@@ -51,6 +49,9 @@ jobs:
           JEKYLL_ENV: "production"
 
       - name: Test site
+        env:
+          LANG: C.UTF-8
+          LC_ALL: C.UTF-8
         run: |
           bundle exec htmlproofer _site \
             \-\-disable-external \

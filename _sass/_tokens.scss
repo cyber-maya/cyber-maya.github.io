@@ -1,0 +1,75 @@
+// Brand palette
+$eggplant: #1A0F2E;
+$royal: #7A1FA2;
+$violet: #B04DFF;
+$lavender: #E6CCFF;
+$ivory: #FFF7E6;
+$charcoal: #1F1F27;
+$slate: #6B7280;
+$white: #FFFFFF;
+
+:root {
+  --font-display: "Outfit", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Literata", Georgia, "Times New Roman", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --font-sanskrit: "Tiro Sanskrit", "Noto Serif Devanagari", serif;
+
+  --gradient: linear-gradient(120deg, #{$eggplant} 0%, #{$royal} 55%, #{$violet} 100%);
+  --radius: 14px;
+  --radius-sm: 8px;
+  --wrap: 1180px;
+  --measure: 70ch;
+  --header-h: 68px;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+
+  color-scheme: light;
+  --bg: #{$ivory};
+  --bg-raised: #{$white};
+  --bg-sunken: #{mix($lavender, $ivory, 28%)};
+  --text: #{$eggplant};
+  --text-2: #{$charcoal};
+  --muted: #{$slate};
+  --line: #{rgba($eggplant, .12)};
+  --brand: #{$royal};
+  --accent: #{$violet};
+  --link: #{$royal};
+  --link-hover: #{$eggplant};
+  --chip-bg: #{rgba($lavender, .65)};
+  --chip-text: #{$royal};
+  --code-bg: #{$eggplant};
+  --code-text: #{$ivory};
+  --inline-code-bg: #{rgba($lavender, .55)};
+  --shadow: 0 1px 2px rgba(26, 15, 46, .06), 0 8px 24px -12px rgba(26, 15, 46, .22);
+  --shadow-lift: 0 2px 4px rgba(26, 15, 46, .08), 0 22px 40px -18px rgba(122, 31, 162, .45);
+  --header-bg: #{rgba($ivory, .82)};
+  --mark-bg: transparent;
+}
+
+@mixin dark {
+  color-scheme: dark;
+  --bg: #{$eggplant};
+  --bg-raised: #{mix($royal, $eggplant, 14%)};
+  --bg-sunken: #{darken($eggplant, 3%)};
+  --text: #{$ivory};
+  --text-2: #{mix($lavender, $ivory, 40%)};
+  --muted: #{mix($lavender, $slate, 45%)};
+  --line: #{rgba($lavender, .14)};
+  --brand: #{$lavender};
+  --accent: #{$violet};
+  --link: #{$lavender};
+  --link-hover: #{$white};
+  --chip-bg: #{rgba($violet, .18)};
+  --chip-text: #{$lavender};
+  --code-bg: #{darken($eggplant, 4%)};
+  --code-text: #{$ivory};
+  --inline-code-bg: #{rgba($violet, .2)};
+  --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px -12px rgba(0, 0, 0, .6);
+  --shadow-lift: 0 2px 4px rgba(0, 0, 0, .3), 0 22px 40px -18px rgba(176, 77, 255, .45);
+  --header-bg: #{rgba($eggplant, .82)};
+  --mark-bg: #{$ivory};
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { @include dark; }
+}
+:root[data-theme="dark"] { @include dark; }

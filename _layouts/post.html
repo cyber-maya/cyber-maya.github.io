@@ -1,152 +1,94 @@
 ---
 layout: default
-refactor: true
-panel_includes:
-  - toc
-tail_includes:
-  - related-posts
-  - post-nav
-  - comments
 ---
-
-{% include lang.html %}
-
-<article class="px-1">
-  <header>
-    <h1 data-toc-skip>{{ page.title }}</h1>
-    {% if page.description %}
-      <p class="post-desc fw-light mb-4">{{ page.description }}</p>
-    {% endif %}
-
-    <div class="post-meta text-muted">
-      <!-- published date -->
-      <span>
-        {{ site.data.locales[lang].post.posted }}
-        {% include datetime.html date=page.date tooltip=true lang=lang %}
-      </span>
-
-      <!-- lastmod date -->
-      {% if page.last_modified_at and page.last_modified_at != page.date %}
-        <span>
-          {{ site.data.locales[lang].post.updated }}
-          {% include datetime.html date=page.last_modified_at tooltip=true lang=lang %}
-        </span>
-      {% endif %}
-
-      {% if page.image %}
-        {% capture src %}src="{{ page.image.path | default: page.image }}"{% endcapture %}
-        {% capture class %}class="preview-img{% if page.image.no_bg %}{{ ' no-bg' }}{% endif %}"{% endcapture %}
-        {% capture alt %}alt="{{ page.image.alt | xml_escape | default: "Preview Image" }}"{% endcapture %}
-
-        {% if page.image.lqip %}
-          {%- capture lqip -%}lqip="{{ page.image.lqip }}"{%- endcapture -%}
-        {% endif %}
-
-        <div class="mt-3 mb-3">
-          <img {{ src }} {{ class }} {{ alt }} w="1200" h="630" {{ lqip }}>
-          {%- if page.image.alt -%}
-            <figcaption class="text-center pt-2 pb-2">{{ page.image.alt }}</figcaption>
-          {%- endif -%}
-        </div>
-      {% endif %}
-
-      <div class="d-flex justify-content-between">
-        <!-- author(s) -->
-        <span>
-          {% if page.author %}
-            {% assign authors = page.author %}
-          {% elsif page.authors %}
-            {% assign authors = page.authors %}
-          {% endif %}
-
-          {{ site.data.locales[lang].post.written_by }}
-
-          <em>
-            {% if authors %}
-              {% for author in authors %}
-                {% if site.data.authors[author].url -%}
-                  <a href="{{ site.data.authors[author].url }}">{{ site.data.authors[author].name }}</a>
-                {%- else -%}
-                  {{ site.data.authors[author].name }}
-                {%- endif %}
-                {% unless forloop.last %}{{ '</em>, <em>' }}{% endunless %}
-              {% endfor %}
-            {% else %}
-              <a href="{{ site.social.links[0] }}">{{ site.social.name }}</a>
-            {% endif %}
-          </em>
-        </span>
-
-        <div>
-          <!-- pageviews -->
-          {% if site.pageviews.provider and site.analytics[site.pageviews.provider].id %}
-            <span>
-              <em id="pageviews">
-                <i class="fas fa-spinner fa-spin small"></i>
-              </em>
-              {{ site.data.locales[lang].post.pageview_measure }}
-            </span>
-          {% endif %}
-
-          <!-- read time -->
-          {% include read-time.html content=content prompt=true lang=lang %}
-        </div>
-      </div>
+{%- include post-number.html title=page.title -%}
+{%- assign cat = page.categories | first -%}
+<div class="progress" data-progress aria-hidden="true"></div>
+<header class="post-hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="{{ '/' | relative_url }}">Home</a><span>/</span>
+      {%- if cat %}<a href="{{ cat | cm_slug | prepend: '/categories/' | append: '/' | relative_url }}">{{ cat }}</a><span>/</span>{% endif %}
+      <span>{% if post_num %}Post {{ post_num }}{% else %}Post{% endif %}</span>
+    </nav>
+    <h1 class="post-title">{% if post_num %}<span class="num">POST #{{ post_num }}</span>{% endif %}{{ post_title }}</h1>
+    {%- if page.description %}<p class="post-dek">{{ page.description }}</p>{% endif %}
+    <div class="post-meta">
+      <span class="author">{{ site.author.name }}</span>
+      <span><svg class="icon"><use href="#i-calendar"/></svg><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d %B %Y" }}</time></span>
+      <span><svg class="icon"><use href="#i-clock"/></svg>{{ content | reading_minutes }} min read</span>
+      {%- if page.last_modified_at %}
+        {%- assign d1 = page.date | date: "%Y-%m-%d" -%}{%- assign d2 = page.last_modified_at | date: "%Y-%m-%d" -%}
+        {%- if d1 != d2 %}<span><svg class="icon"><use href="#i-refresh"/></svg>Updated <time datetime="{{ page.last_modified_at | date_to_xmlschema }}">{{ page.last_modified_at | date: "%-d %b %Y" }}</time></span>{% endif %}
+      {%- endif %}
     </div>
-  </header>
-
-  <div class="content">
-    {{ content }}
   </div>
+</header>
 
-  <div class="post-tail-wrapper text-muted">
-    <!-- categories -->
-    {% if page.categories.size > 0 %}
-      <div class="post-meta mb-3">
-        <i class="far fa-folder-open fa-fw me-1"></i>
-        {% for category in page.categories %}
-          <a href="{{ site.baseurl }}/categories/{{ category | slugify | url_encode }}/">{{ category }}</a>
-          {%- unless forloop.last -%},{%- endunless -%}
-        {% endfor %}
-      </div>
-    {% endif %}
+{%- if page.image %}
+<figure class="post-cover"><img src="{{ page.image | relative_url }}" alt="{{ page.image_alt | default: post_title | escape }}" decoding="async" fetchpriority="high"></figure>
+{%- endif %}
 
-    <!-- tags -->
-    {% if page.tags.size > 0 %}
+<div class="post-layout{% if page.toc == false %} post-layout--solo{% endif %}">
+  <article>
+    <div class="prose" data-prose>
+      {{ content }}
+    </div>
+
+    <footer class="post-foot">
+      {%- if page.tags.size > 0 %}
       <div class="post-tags">
-        <i class="fa fa-tags fa-fw me-1"></i>
-        {% for tag in page.tags %}
-          <a
-            href="{{ site.baseurl }}/tags/{{ tag | slugify | url_encode }}/"
-            class="post-tag no-text-decoration"
-          >
-            {{- tag -}}
-          </a>
-        {% endfor %}
+        {%- for t in page.tags %}<a class="chip" href="{{ t | cm_slug | prepend: '/tags/' | append: '/' | relative_url }}"><svg class="icon"><use href="#i-tag"/></svg>{{ t }}</a>{% endfor %}
       </div>
-    {% endif %}
-
-    <div
-      class="
-        post-tail-bottom
-        d-flex justify-content-between align-items-center mt-5 pb-2
-      "
-    >
-      <div class="license-wrapper">
-        {% if site.data.locales[lang].copyright.license.template %}
-          {% capture _replacement %}
-        <a href="{{ site.data.locales[lang].copyright.license.link }}">
-          {{ site.data.locales[lang].copyright.license.name }}
-        </a>
-        {% endcapture %}
-
-          {{ site.data.locales[lang].copyright.license.template | replace: ':LICENSE_NAME', _replacement }}
-        {% endif %}
+      {%- endif %}
+      {%- assign share_url = page.url | absolute_url | url_encode -%}
+      {%- assign share_title = page.title | url_encode -%}
+      <div class="share">
+        <span>Share</span>
+        <a class="icon-btn" href="https://x.com/intent/post?text={{ share_title }}&url={{ share_url }}" target="_blank" rel="noopener" aria-label="Share on X"><svg class="icon"><use href="#i-x"/></svg></a>
+        <a class="icon-btn" href="https://www.linkedin.com/sharing/share-offsite/?url={{ share_url }}" target="_blank" rel="noopener" aria-label="Share on LinkedIn"><svg class="icon"><use href="#i-linkedin"/></svg></a>
+        <a class="icon-btn" href="https://wa.me/?text={{ share_title }}%20{{ share_url }}" target="_blank" rel="noopener" aria-label="Share on WhatsApp"><svg class="icon"><use href="#i-whatsapp"/></svg></a>
+        <button class="icon-btn" type="button" data-copy-link aria-label="Copy link"><svg class="icon"><use href="#i-link"/></svg></button>
       </div>
+      {%- assign newer = page.next -%}{%- assign older = page.previous -%}
+      <nav class="post-nav" aria-label="More posts">
+        {%- if older %}{% include post-number.html title=older.title %}<a class="prev" href="{{ older.url | relative_url }}"><small>← Previous</small><strong>{{ post_title }}</strong></a>{% endif %}
+        {%- if newer %}{% include post-number.html title=newer.title %}<a class="next" href="{{ newer.url | relative_url }}"><small>Next →</small><strong>{{ post_title }}</strong></a>{% endif %}
+      </nav>
+      <p class="license-note">This post is © {{ page.date | date: "%Y" }} {{ site.author.name }}, licensed CC BY-NC-ND 4.0.</p>
+    </footer>
+  </article>
+  {%- unless page.toc == false %}
+  <aside class="toc" data-toc hidden aria-label="On this page">
+    <h2>On this page</h2>
+    <ol></ol>
+  </aside>
+  {%- endunless %}
+</div>
 
-      {% include post-sharing.html lang=lang %}
+{%- comment -%} Related: posts sharing the most tags. {%- endcomment -%}
+{%- assign scored = "" | split: "" -%}
+{%- for p in site.posts -%}
+  {%- if p.url == page.url -%}{%- continue -%}{%- endif -%}
+  {%- assign score = 0 -%}
+  {%- for t in p.tags -%}{%- if page.tags contains t -%}{%- assign score = score | plus: 1 -%}{%- endif -%}{%- endfor -%}
+  {%- if score > 0 -%}
+    {%- assign key = score | prepend: "000" | slice: -3, 3 | append: "|" | append: forloop.index0 -%}
+    {%- assign scored = scored | push: key -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- assign scored = scored | sort | reverse -%}
+{%- if scored.size > 0 %}
+<section class="related">
+  <div class="wrap">
+    <div class="section-head"><h2>Keep reading</h2><a href="{{ '/archives/' | relative_url }}">All posts →</a></div>
+    <div class="grid">
+      {%- for k in scored limit: 3 -%}
+        {%- assign idx = k | split: "|" | last | plus: 0 -%}
+        {%- assign rp = site.posts[idx] -%}
+        {% include card.html post=rp %}
+      {%- endfor %}
     </div>
-    <!-- .post-tail-bottom -->
   </div>
-  <!-- div.post-tail-wrapper -->
-</article>
+</section>
+{%- endif %}
