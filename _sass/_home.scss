@@ -1,0 +1,48 @@
+.hero { position: relative; overflow: hidden; padding: clamp(40px, 7vw, 88px) 0 clamp(36px, 6vw, 72px); }
+.hero::before { // soft veil glow behind the logo
+  content: ""; position: absolute; width: 720px; height: 720px; right: -160px; top: -200px; border-radius: 50%;
+  background: radial-gradient(circle, rgba($violet, .22), rgba($royal, .08) 45%, transparent 70%);
+  pointer-events: none;
+}
+.hero .wrap { position: relative; display: grid; grid-template-columns: 1.25fr .9fr; gap: 48px; align-items: center; }
+.hero__sanskrit { font: 400 clamp(1.15rem, 2vw, 1.4rem)/1.4 var(--font-sanskrit); color: var(--brand); margin: 0 0 14px; display: flex; align-items: center; gap: 14px; }
+.hero__sanskrit::before { content: ""; width: 36px; height: 2px; background: var(--accent); border-radius: 2px; }
+.hero h1 { font-size: clamp(2.3rem, 5.4vw, 4.1rem); font-weight: 800; line-height: 1.02; margin: 0 0 20px; letter-spacing: -.025em; }
+.hero h1 em {
+  font-style: normal; background: var(--gradient); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+:root[data-theme="dark"] .hero h1 em { background: linear-gradient(120deg, $lavender, $violet); -webkit-background-clip: text; background-clip: text; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .hero h1 em { background: linear-gradient(120deg, $lavender, $violet); -webkit-background-clip: text; background-clip: text; } }
+.hero__lede { font-size: 1.15rem; color: var(--text-2); max-width: 52ch; margin: 0 0 28px; }
+.hero__actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.hero__art { position: relative; justify-self: center; width: min(100%, 400px); aspect-ratio: 1; display: grid; place-items: center; }
+.hero__art::before {
+  content: ""; position: absolute; inset: 4%; border-radius: 50%;
+  background: radial-gradient(circle at 50% 40%, $ivory 0 58%, rgba($lavender, .9) 59%, rgba($lavender, 0) 72%);
+}
+.hero__art::after { content: ""; position: absolute; inset: 4%; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba($royal, .12); }
+.hero__art img { position: relative; width: 64%; margin-top: -6%; filter: drop-shadow(0 18px 30px rgba(26, 15, 46, .28)); }
+.hero__stats { display: flex; gap: 28px; margin-top: 34px; font-family: var(--font-display); }
+.hero__stats div { display: flex; flex-direction: column; }
+.hero__stats strong { font-size: 1.6rem; font-weight: 700; color: var(--text); line-height: 1; }
+.hero__stats span { font-size: .82rem; color: var(--muted); letter-spacing: .06em; text-transform: uppercase; margin-top: 6px; }
+@media (max-width: 860px) {
+  .hero .wrap { grid-template-columns: 1fr; gap: 28px; }
+  .hero__art { order: -1; width: min(70%, 280px); }
+  .hero::before { right: -300px; }
+}
+
+.home-section { padding: 28px 0 56px; }
+.filter-bar { display: flex; gap: 8px; flex-wrap: wrap; }
+.filter-bar a { font: 500 .9rem/1 var(--font-display); padding: .6em 1em; border-radius: 999px; text-decoration: none; color: var(--text-2); border: 1px solid var(--line); }
+.filter-bar a:hover { border-color: var(--accent); color: var(--text); }
+.filter-bar a[aria-current="page"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+
+.pager { display: flex; justify-content: center; align-items: center; gap: 6px; margin: 48px 0 0; font-family: var(--font-display); flex-wrap: wrap; }
+.pager a, .pager span {
+  min-width: 42px; height: 42px; padding: 0 12px; display: inline-grid; place-items: center; border-radius: 999px; text-decoration: none;
+  color: var(--text-2); border: 1px solid var(--line); font-weight: 500;
+}
+.pager a:hover { border-color: var(--accent); color: var(--text); }
+.pager .is-current { background: $royal; color: $ivory; border-color: $royal; }
+.pager .is-disabled { opacity: .4; }

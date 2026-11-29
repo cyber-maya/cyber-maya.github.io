@@ -21,6 +21,14 @@ Cyber Maya aims to unravel the complexities and hidden threats of the digital wo
 - Educational content geared toward both novices and experts.
 - Reflections on the parallels between cybersecurity and philosophical concepts like illusion and reality.
 
+✍️ **Writing a post**
+
+See [WRITING.md](WRITING.md). In short: run `ruby bin/new-post "Title"`, write Markdown, push to `main`.
+
+🎨 **Design**
+
+The site runs on plain Jekyll with no theme. Every layout, stylesheet and script in `_layouts/`, `_includes/`, `_sass/`, `assets/js/` and `_plugins/` is written for CyberMaya. Fonts (Outfit, Literata, JetBrains Mono, Tiro Devanagari Sanskrit) are self-hosted under the SIL Open Font License.
+
 🛠️ **Installation & Usage**
 
   This repository contains the source code for the Cyber Maya blog. To view or contribute, you can clone the repository and build the site locally using Jekyll.

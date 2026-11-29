@@ -1,0 +1,21 @@
+---
+title: Archive
+eyebrow: Every post
+intro: The full CyberMaya timeline, newest first.
+permalink: /archives/
+prose: false
+---
+<div class="timeline">
+{%- assign years = site.posts | group_by_exp: "p", "p.date | date: '%Y'" -%}
+{%- for y in years %}
+  <section class="timeline__year">
+    <h2>{{ y.name }}</h2>
+    <ol>
+      {%- for p in y.items %}
+      {%- include post-number.html title=p.title %}
+      <li><a href="{{ p.url | relative_url }}"><time datetime="{{ p.date | date_to_xmlschema }}">{{ p.date | date: "%d %b" }}</time><span class="t">{{ post_title }}</span><span class="c">{{ p.categories | first }}</span></a></li>
+      {%- endfor %}
+    </ol>
+  </section>
+{%- endfor %}
+</div>

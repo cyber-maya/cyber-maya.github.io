@@ -1,122 +1,69 @@
 ---
 layout: default
-refactor: true
 ---
+{%- assign pager = page.pager -%}
+{%- assign research = site.categories.Research | size -%}
+{%- if pager.page == 1 %}
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <p class="hero__sanskrit" lang="sa">{{ site.sanskrit }}</p>
+      <h1>In cyber's illusion, <em>lies truth.</em></h1>
+      <p class="hero__lede">Cybersecurity stories, research and field notes by {{ site.author.name }}, looking past the digital veil at the intent underneath.</p>
+      <div class="hero__actions">
+        <a class="btn" href="#latest">Read the latest <svg class="icon"><use href="#i-arrow-right"/></svg></a>
+        <a class="btn btn--ghost" href="{{ '/categories/research/' | relative_url }}">Research &amp; CVEs</a>
+      </div>
+      <div class="hero__stats">
+        <div><strong>{{ site.posts.size }}</strong><span>Posts</span></div>
+        <div><strong>{{ research }}</strong><span>Research</span></div>
+        <div><strong>{{ site.posts.last.date | date: "%Y" }}</strong><span>Since</span></div>
+      </div>
+    </div>
+    <div class="hero__art"><img src="{{ '/assets/brand/logo-mark-480.png' | relative_url }}" alt="CyberMaya emblem" width="480" height="508" fetchpriority="high"></div>
+  </div>
+</section>
+{%- endif %}
 
-{% include lang.html %}
-
-{% assign all_pinned = site.posts | where: 'pin', 'true' %}
-{% assign all_normal = site.posts | where_exp: 'item', 'item.pin != true and item.hidden != true' %}
-
-{% assign posts = '' | split: '' %}
-
-<!-- Get pinned posts on current page -->
-
-{% assign visible_start = paginator.page | minus: 1 | times: paginator.per_page %}
-{% assign visible_end = visible_start | plus: paginator.per_page %}
-
-{% if all_pinned.size > visible_start %}
-  {% if all_pinned.size > visible_end %}
-    {% assign pinned_size = paginator.per_page %}
-  {% else %}
-    {% assign pinned_size = all_pinned.size | minus: visible_start %}
-  {% endif %}
-
-  {% for i in (visible_start..all_pinned.size) limit: pinned_size %}
-    {% assign posts = posts | push: all_pinned[i] %}
-  {% endfor %}
-{% else %}
-  {% assign pinned_size = 0 %}
-{% endif %}
-
-<!-- Get normal posts on current page -->
-
-{% assign normal_size = paginator.posts | size | minus: pinned_size %}
-
-{% if normal_size > 0 %}
-  {% if pinned_size > 0 %}
-    {% assign normal_start = 0 %}
-  {% else %}
-    {% assign normal_start = visible_start | minus: all_pinned.size %}
-  {% endif %}
-
-  {% assign normal_end = normal_start | plus: normal_size | minus: 1 %}
-
-  {% for i in (normal_start..normal_end) %}
-    {% assign posts = posts | push: all_normal[i] %}
-  {% endfor %}
-{% endif %}
-
-<div id="post-list" class="flex-grow-1 px-xl-1">
-  {% for post in posts %}
-    <article class="card-wrapper card">
-      <a href="{{ post.url | relative_url }}" class="post-preview row g-0 flex-md-row-reverse">
-        {% assign card_body_col = '12' %}
-
-        {% if post.image %}
-          {% assign src = post.image.path | default: post.image %}
-          {% unless src contains '//' %}
-            {% assign src = post.media_subpath | append: '/' | append: src | replace: '//', '/' %}
-          {% endunless %}
-
-          {% assign alt = post.image.alt | xml_escape | default: 'Preview Image' %}
-
-          {% assign lqip = null %}
-
-          {% if post.image.lqip %}
-            {% capture lqip %}lqip="{{ post.image.lqip }}"{% endcapture %}
-          {% endif %}
-
-          <div class="col-md-5">
-            <img src="{{ src }}" alt="{{ alt }}" {{ lqip }}>
-          </div>
-
-          {% assign card_body_col = '7' %}
-        {% endif %}
-
-        <div class="col-md-{{ card_body_col }}">
-          <div class="card-body d-flex flex-column">
-            <h1 class="card-title my-2 mt-md-0">{{ post.title }}</h1>
-
-            <div class="card-text content mt-0 mb-3">
-              <p>{% include post-description.html %}</p>
-            </div>
-
-            <div class="post-meta flex-grow-1 d-flex align-items-end">
-              <div class="me-auto">
-                <!-- posted date -->
-                <i class="far fa-calendar fa-fw me-1"></i>
-                {% include datetime.html date=post.date lang=lang %}
-
-                <!-- categories -->
-                {% if post.categories.size > 0 %}
-                  <i class="far fa-folder-open fa-fw me-1"></i>
-                  <span class="categories">
-                    {% for category in post.categories %}
-                      {{ category }}
-                      {%- unless forloop.last -%},{%- endunless -%}
-                    {% endfor %}
-                  </span>
-                {% endif %}
-              </div>
-
-              {% if post.pin %}
-                <div class="pin ms-1">
-                  <i class="fas fa-thumbtack fa-fw"></i>
-                  <span>{{ site.data.locales[lang].post.pin_prompt }}</span>
-                </div>
-              {% endif %}
-            </div>
-            <!-- .post-meta -->
-          </div>
-          <!-- .card-body -->
+<section class="home-section" id="latest">
+  <div class="wrap">
+    {%- assign posts = pager.posts -%}
+    {%- if pager.page == 1 %}
+      {%- assign lead = posts | first -%}
+      {%- include post-number.html title=lead.title -%}
+      <article class="feature">
+        {%- if lead.image %}<div class="feature__media"><img src="{{ lead.image | relative_url }}" alt="" decoding="async"></div>{% endif %}
+        <div class="feature__body">
+          <span class="eyebrow">Latest{% if post_num %} · Post {{ post_num }}{% endif %}</span>
+          <h2><a href="{{ lead.url | relative_url }}">{{ post_title }}</a></h2>
+          <p>{{ lead.description | default: lead.content | cm_excerpt: 240 }}</p>
+          <div class="card__meta"><time datetime="{{ lead.date | date_to_xmlschema }}">{{ lead.date | date: "%-d %B %Y" }}</time><span class="dot"></span><span>{{ lead.content | reading_minutes }} min read</span></div>
+          <span class="feature__cta">Read the post <svg class="icon"><use href="#i-arrow-right"/></svg></span>
         </div>
-      </a>
-    </article>
-  {% endfor %}
-</div>
-<!-- #post-list -->
+      </article>
+      {%- assign posts = posts | shift -%}
+    {%- endif %}
 
-{% if paginator.total_pages > 1 %}
-  {% include post-paginator.html %}
-{% endif %}
+    <div class="section-head">
+      <h2>{% if pager.page == 1 %}More from the blog{% else %}All posts · page {{ pager.page }}{% endif %}</h2>
+      <nav class="filter-bar" aria-label="Filter">
+        <a href="{{ '/' | relative_url }}" aria-current="page">All</a>
+        <a href="{{ '/categories/blog/' | relative_url }}">Blog</a>
+        <a href="{{ '/categories/research/' | relative_url }}">Research</a>
+      </nav>
+    </div>
+    <div class="grid">
+      {%- for p in posts %}{% include card.html post=p %}{% endfor %}
+    </div>
+
+    {%- if pager.total_pages > 1 %}
+    <nav class="pager" aria-label="Pages">
+      {%- if pager.previous_url %}<a href="{{ pager.previous_url | relative_url }}" aria-label="Newer posts"><svg class="icon"><use href="#i-arrow-left"/></svg></a>{% else %}<span class="is-disabled"><svg class="icon"><use href="#i-arrow-left"/></svg></span>{% endif %}
+      {%- for u in pager.urls %}
+        {%- if forloop.index == pager.page %}<span class="is-current" aria-current="page">{{ forloop.index }}</span>{% else %}<a href="{{ u | relative_url }}{% if forloop.index == 1 %}#latest{% endif %}">{{ forloop.index }}</a>{% endif %}
+      {%- endfor %}
+      {%- if pager.next_url %}<a href="{{ pager.next_url | relative_url }}" aria-label="Older posts"><svg class="icon"><use href="#i-arrow-right"/></svg></a>{% else %}<span class="is-disabled"><svg class="icon"><use href="#i-arrow-right"/></svg></span>{% endif %}
+    </nav>
+    {%- endif %}
+  </div>
+</section>

@@ -1,0 +1,16 @@
+{%- assign p = include.post -%}
+{%- include post-number.html title=p.title -%}
+<article class="card">
+  {%- if p.image %}
+  <div class="card__media"><img src="{{ p.image | relative_url }}" alt="" loading="lazy" decoding="async"></div>
+  {%- endif %}
+  <div class="card__body">
+    <div class="card__meta">
+      {%- if p.categories.size > 0 %}<span class="card__cat">{{ p.categories | first }}</span><span class="dot"></span>{% endif %}
+      <time datetime="{{ p.date | date_to_xmlschema }}">{{ p.date | date: "%-d %b %Y" }}</time>
+      <span class="dot"></span><span>{{ p.content | reading_minutes }} min read</span>
+    </div>
+    <h3 class="card__title">{% if post_num %}<span class="card__num">#{{ post_num }}</span> {% endif %}<a href="{{ p.url | relative_url }}">{{ post_title }}</a></h3>
+    <p class="card__excerpt">{{ p.description | default: p.content | cm_excerpt: 220 }}</p>
+  </div>
+</article>

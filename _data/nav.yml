@@ -1,0 +1,13 @@
+# Header menu. Add, remove or reorder items here.
+- title: Home
+  url: /
+- title: Blog
+  url: /categories/blog/
+- title: Research
+  url: /categories/research/
+- title: Archive
+  url: /archives/
+- title: Tags
+  url: /tags/
+- title: About
+  url: /about/

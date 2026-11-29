@@ -1,0 +1,20 @@
+---
+title: Categories
+eyebrow: Browse by section
+intro: Long-form blog posts and hands-on security research.
+permalink: /categories/
+prose: false
+---
+{%- assign blurbs = "Blog:Essays and explainers on cybersecurity, privacy and the digital world.|Research:Hands-on findings: firmware analysis, CVEs and vulnerability write-ups." | split: "|" -%}
+<div class="cat-grid">
+  {%- for c in site.data.cm_categories %}
+  <article class="cat-card">
+    <h2><a href="{{ c.url | relative_url }}">{{ c.name }}</a></h2>
+    {%- for b in blurbs -%}{%- assign kv = b | split: ":" -%}{%- if kv[0] == c.name %}<p>{{ kv[1] }}</p>{% endif %}{%- endfor %}
+    <p><span class="chip">{{ c.size }} posts</span></p>
+    <ul>
+      {%- for p in c.posts limit: 4 %}{% include post-number.html title=p.title %}<li>{{ post_title }}</li>{% endfor %}
+    </ul>
+  </article>
+  {%- endfor %}
+</div>

@@ -1,0 +1,31 @@
+---
+layout: null
+permalink: /feed.xml
+sitemap: false
+---
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="{{ site.lang }}">
+  <id>{{ '/' | absolute_url }}</id>
+  <title>{{ site.title | xml_escape }}</title>
+  <subtitle>{{ site.description | xml_escape }}</subtitle>
+  <link href="{{ '/feed.xml' | absolute_url }}" rel="self" type="application/atom+xml"/>
+  <link href="{{ '/' | absolute_url }}" rel="alternate" type="text/html"/>
+  <updated>{{ site.time | date_to_xmlschema }}</updated>
+  <author><name>{{ site.author.name | xml_escape }}</name><uri>{{ '/about/' | absolute_url }}</uri></author>
+  <icon>{{ '/assets/icons/favicon-32.png' | absolute_url }}</icon>
+  <logo>{{ '/assets/icons/icon-512.png' | absolute_url }}</logo>
+  <rights>© {{ site.time | date: '%Y' }} {{ site.author.name | xml_escape }}, CC BY-NC-ND 4.0</rights>
+  {%- for post in site.posts limit: 20 %}
+  <entry>
+    <title>{{ post.title | xml_escape }}</title>
+    <link href="{{ post.url | absolute_url }}" rel="alternate" type="text/html"/>
+    <id>{{ post.url | absolute_url }}</id>
+    <published>{{ post.date | date_to_xmlschema }}</published>
+    <updated>{{ post.last_modified_at | default: post.date | date_to_xmlschema }}</updated>
+    {%- for c in post.categories %}<category term="{{ c | xml_escape }}"/>{% endfor %}
+    {%- for t in post.tags %}<category term="{{ t | xml_escape }}"/>{% endfor %}
+    <summary>{{ post.description | default: post.content | cm_excerpt: 300 | xml_escape }}</summary>
+    <content type="html" xml:base="{{ post.url | absolute_url }}">{{ post.content | xml_escape }}</content>
+  </entry>
+  {%- endfor %}
+</feed>

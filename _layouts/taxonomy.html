@@ -1,0 +1,18 @@
+---
+layout: default
+---
+{%- assign g = page.group -%}
+<header class="page-head">
+  <div class="wrap">
+    <a class="eyebrow" href="{% if page.kind == 'tag' %}{{ '/tags/' | relative_url }}{% else %}{{ '/categories/' | relative_url }}{% endif %}" style="text-decoration:none">{% if page.kind == "tag" %}Tag{% else %}Category{% endif %}</a>
+    <h1>{{ g.name }}</h1>
+    <p>{{ g.size }} post{% if g.size != 1 %}s{% endif %}{% if page.kind == "category" %} in {{ g.name }}{% else %} tagged “{{ g.name }}”{% endif %}.</p>
+  </div>
+</header>
+<div class="page-body">
+  <div class="wrap">
+    <div class="grid">
+      {%- for p in g.posts %}{% include card.html post=p %}{% endfor %}
+    </div>
+  </div>
+</div>

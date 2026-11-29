@@ -1,49 +1,30 @@
-<!-- The Footer -->
-
-<footer
-  aria-label="Site Info"
-  class="
-    d-flex flex-column justify-content-center text-muted
-    flex-lg-row justify-content-lg-between align-items-lg-center pb-lg-3
-  "
->
-  <p>
-    {{- '©' }}
-    <time>{{ 'now' | date: '%Y' }}</time>
-
-    {% if site.social.links %}
-      <a href="{{ site.social.links[0] }}">{{ site.social.name }}</a>.
-    {% else %}
-      <em class="fst-normal">{{ site.social.name }}</em>.
-    {% endif %}
-
-    {% if site.data.locales[include.lang].copyright.brief %}
-      <span
-        data-bs-toggle="tooltip"
-        data-bs-placement="top"
-        title="{{ site.data.locales[include.lang].copyright.verbose }}"
-      >
-        {{- site.data.locales[include.lang].copyright.brief -}}
-      </span>
-    {% endif %}
-  </p>
-
-  <p>
-    {%- capture _platform -%}
-      <a href="https://jekyllrb.com" target="_blank" rel="noopener">Jekyll</a>
-    {%- endcapture -%}
-
-    {%- capture _theme -%}
-      <a
-        data-bs-toggle="tooltip"
-        data-bs-placement="top"
-        title="v{{ theme.version }}"
-        href="https://github.com/cotes2020/jekyll-theme-chirpy"
-        target="_blank"
-        rel="noopener"
-      >Chirpy</a>
-    {%- endcapture -%}
-
-    {{ site.data.locales[include.lang].meta | replace: ':PLATFORM', _platform | replace: ':THEME', _theme }}
-  </p>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-brand">
+      <p class="s" lang="sa">{{ site.sanskrit }}</p>
+      <p>{{ site.sanskrit_meaning }} {{ site.description | split: "." | first }}.</p>
+      {%- include social.html class="footer-social" %}
+    </div>
+    <div>
+      <h2>Explore</h2>
+      <ul>
+        {%- for item in site.data.nav %}<li><a href="{{ item.url | relative_url }}">{{ item.title }}</a></li>{% endfor %}
+      </ul>
+    </div>
+    <div>
+      <h2>Follow</h2>
+      <ul>
+        <li><a href="{{ '/feed.xml' | relative_url }}">RSS feed</a></li>
+        {%- if site.social.github %}<li><a href="{{ site.social.github }}" rel="me noopener">GitHub</a></li>{% endif %}
+        {%- if site.social.linkedin %}<li><a href="{{ site.social.linkedin }}" rel="me noopener">LinkedIn</a></li>{% endif %}
+        {%- if site.social.x %}<li><a href="{{ site.social.x }}" rel="me noopener">X</a></li>{% endif %}
+      </ul>
+    </div>
+  </div>
+  <div class="footer-legal">
+    <div class="wrap">
+      <span>© {{ site.time | date: "%Y" }} {{ site.author.name }}. Writing licensed <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" rel="license noopener">CC BY-NC-ND 4.0</a>.</span>
+      <span>{{ site.tagline }}</span>
+    </div>
+  </div>
 </footer>

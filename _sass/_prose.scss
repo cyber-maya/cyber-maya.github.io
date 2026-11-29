@@ -1,0 +1,42 @@
+// Typography for Markdown content
+.prose { font-size: 1.12rem; line-height: 1.8; color: var(--text); overflow-wrap: break-word; }
+.prose > * + * { margin-top: 1.15em; }
+.prose p, .prose ul, .prose ol, .prose blockquote, .prose pre, .prose table, .prose figure { margin-bottom: 0; }
+.prose h1, .prose h2, .prose h3, .prose h4 { margin-top: 2em; margin-bottom: .5em; scroll-margin-top: calc(var(--header-h) + 20px); position: relative; }
+.prose h1 { font-size: 1.9rem; font-weight: 800; }
+.prose h2 { font-size: 1.6rem; font-weight: 700; }
+.prose h3 { font-size: 1.3rem; font-weight: 700; }
+.prose h4 { font-size: 1.1rem; font-weight: 600; }
+.prose > :first-child { margin-top: 0; }
+.prose h1 + *, .prose h2 + *, .prose h3 + *, .prose h4 + * { margin-top: 0; }
+.prose .anchor { position: absolute; left: -1.1em; top: 0; opacity: 0; color: var(--accent); text-decoration: none; font-weight: 500; transition: opacity .2s; }
+.prose h2:hover .anchor, .prose h3:hover .anchor, .prose h1:hover .anchor { opacity: 1; }
+.prose a { color: var(--link); text-decoration-color: rgba($violet, .55); text-decoration-thickness: 2px; }
+.prose a:hover { text-decoration-color: currentColor; }
+.prose strong { font-weight: 700; color: var(--text); }
+.prose ul, .prose ol { padding-left: 1.4em; }
+.prose li + li { margin-top: .4em; }
+.prose li::marker { color: var(--accent); }
+.prose img { border-radius: var(--radius-sm); display: block; margin-left: auto; margin-right: auto; }
+.prose hr { border: 0; height: 1px; background: var(--line); margin: 2.6em auto; position: relative; overflow: visible; }
+.prose hr::after { content: "◈"; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); background: var(--bg); padding: 0 12px; color: var(--accent); font-size: .9rem; }
+.prose blockquote {
+  margin-left: 0; margin-right: 0; padding: 18px 22px; border-left: 3px solid var(--accent);
+  background: var(--bg-sunken); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; color: var(--text-2); font-style: italic;
+}
+.prose blockquote > * + * { margin-top: .8em; }
+.prose blockquote p { margin: 0; }
+.prose code { font: .86em/1.5 var(--font-mono); background: var(--inline-code-bg); padding: .15em .4em; border-radius: 5px; }
+.prose pre code { background: none; padding: 0; border-radius: 0; font-size: .88rem; }
+.prose table { width: 100%; border-collapse: collapse; font: .95rem/1.5 var(--font-display); display: block; overflow-x: auto; }
+.prose th, .prose td { padding: 10px 14px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.prose th { font-weight: 700; color: var(--text); background: var(--bg-sunken); }
+.prose .footnotes { font-size: .92rem; color: var(--text-2); border-top: 1px solid var(--line); padding-top: 1em; margin-top: 3em; }
+
+// Callouts: add {: .note } / .tip / .warning / .danger under a > quote
+.prose blockquote.note, .prose blockquote.tip, .prose blockquote.warning, .prose blockquote.danger,
+.prose .prompt-tip, .prose .prompt-info, .prose .prompt-warning, .prose .prompt-danger { font-style: normal; color: var(--text); }
+.prose .tip, .prose .prompt-tip { border-left-color: #1f9d6b; background: rgba(31, 157, 107, .09); }
+.prose .note, .prose .prompt-info { border-left-color: $violet; background: rgba($lavender, .35); }
+.prose .warning, .prose .prompt-warning { border-left-color: #d98a00; background: rgba(217, 138, 0, .1); }
+.prose .danger, .prose .prompt-danger { border-left-color: #d6336c; background: rgba(214, 51, 108, .09); }
